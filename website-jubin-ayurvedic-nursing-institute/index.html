@@ -33,7 +33,8 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" type="image/png" href="img/logo.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="preload" as="image" href="img/hero-campus.webp">
+  <link rel="preload" as="image" href="img/hero-1-front.webp" media="(min-width: 861px)">
+  <link rel="preload" as="image" href="img/hero-1-front-m.webp" media="(max-width: 860px)">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -75,48 +76,77 @@
 <main id="main">
 
   <!-- ============================ HERO ============================ -->
+  <!-- Full-screen campus slider with the key-facts card on the left.
+       Slides: add a <figure class="hero-slide"> and a matching dot. --fx / --fy set the
+       focal point (crop). On phones (<=860px) the -m crops are used
+       and the card sits below the images. -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="shell hero__grid">
-      <div class="hero__body">
-        <p class="admission-pill reveal"><span class="pulse" aria-hidden="true"></span>Admissions open · Session 2026–27</p>
-        <h1 class="hero__title reveal" id="hero-title">Train in the art of care, <em>rooted in Ayurveda.</em></h1>
-        <p class="hero__lead reveal">Jubin Institute of Ayurved Nursing, Sri Ganganagar, offers
-          B.Sc. Ayurved Nursing, DAN&amp;P and BNYS. It is affiliated to Dr. Sarvepalli Radhakrishnan
-          Rajasthan Ayurved University, Jodhpur.</p>
-        <div class="hero__cta reveal">
-          <button type="button" class="button button--primary" data-apply>Apply for 2026–27
+    <div class="hero-slider" data-hero-slider aria-roledescription="carousel" aria-label="Campus images">
+      <figure class="hero-slide is-active" style="--fx:50%;--fy:40%">
+        <picture>
+          <source media="(max-width: 860px)" srcset="img/hero-1-front-m.webp" width="820" height="941">
+          <img src="img/hero-1-front.webp" width="1672" height="941" fetchpriority="high"
+               alt="Front view of the Jubin Institute of Ayurvedic Nursing building in Sri Ganganagar">
+        </picture>
+      </figure>
+      <figure class="hero-slide" style="--fx:45%;--fy:55%">
+        <picture>
+          <source media="(max-width: 860px)" srcset="img/hero-2-students-m.webp" width="820" height="941">
+          <img src="img/hero-2-students.webp" width="1672" height="941" fetchpriority="low" decoding="async"
+               alt="Nursing students in white uniforms walking outside the Jubin institute building">
+        </picture>
+      </figure>
+
+      <div class="hero-dots" role="group" aria-label="Choose image">
+        <button type="button" class="hero-dot" aria-label="Show image 1" aria-current="true"></button>
+        <button type="button" class="hero-dot" aria-label="Show image 2"></button>
+      </div>
+      <span class="hero-tag">Artistic impression</span>
+    </div>
+
+    <div class="shell hero__inner">
+      <div class="hero-card">
+        <p class="admission-pill"><span class="pulse" aria-hidden="true"></span>Admissions open · Session 2026–27</p>
+        <h1 class="hero-card__title" id="hero-title">Jubin Institute of Ayurved Nursing</h1>
+        <p class="hero-card__place">Sri Ganganagar, Rajasthan · Est. 2025</p>
+        <p class="hero-card__affil">Affiliated to Dr. Sarvepalli Radhakrishnan Rajasthan Ayurved University, Jodhpur</p>
+
+        <dl class="hero-card__facts">
+          <div><dt>Courses</dt><dd>B.Sc. Ayurved Nursing, DAN&amp;P, BNYS</dd></div>
+          <div><dt>Seats</dt><dd>60 per course</dd></div>
+          <div><dt>Eligibility</dt><dd>10+2 <small>(PCB for BNYS)</small></dd></div>
+        </dl>
+
+        <ul class="hero-card__chips">
+          <li>Govt. counselling &amp; direct admission</li>
+          <li>Rajasthan Ayurved Nursing Council, Jaipur</li>
+        </ul>
+
+        <p class="hero-card__fee">
+          <span class="hero-card__fee-lbl">Fees from</span>
+          <strong>₹35,000<span>/year</span></strong>
+          <span class="hero-card__fee-note">DAN&amp;P · B.Sc. Ayurved Nursing ₹50,000/year</span>
+        </p>
+
+        <div class="hero-card__cta">
+          <button type="button" class="button button--primary" data-apply>Apply now
             <svg class="i arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
-          <a class="button button--outline" href="#courses">Explore courses</a>
-        </div>
-        <p class="hero__meta reveal">
-          <span><strong>60 seats</strong> per course</span>
-          <span class="dot" aria-hidden="true"></span>
-          <span>Govt. counselling &amp; direct admission</span>
-        </p>
-      </div>
-
-      <div class="hero__figure reveal">
-        <div class="frame frame--hero">
-          <img src="img/hero-campus.webp" width="1600" height="1000"
-               alt="Front view of the Jubin Institute of Ayurvedic Nursing building in Sri Ganganagar">
-        </div>
-        <div class="hero__badge">
-          <img src="img/logo.png" width="65" height="65" alt="">
-          <span class="hero__badge-text"><strong>Est. 2025</strong><br>Sri Ganganagar · Rajasthan</span>
+          <a class="button button--whatsapp" href="https://wa.me/919001357335?text=Hello%2C%20I%20want%20to%20know%20about%20admission%20at%20Jubin%20Institute%20of%20Ayurved%20Nursing." target="_blank" rel="noopener">WhatsApp</a>
         </div>
       </div>
-    </div>
-
-    <div class="shell">
-      <ul class="ribbon reveal" aria-label="Institute at a glance">
-        <li><span class="ribbon__num">2025</span><span class="ribbon__lbl">Year established</span></li>
-        <li><span class="ribbon__num">3</span><span class="ribbon__lbl">Courses offered</span></li>
-        <li><span class="ribbon__num">60</span><span class="ribbon__lbl">Seats per course</span></li>
-        <li><span class="ribbon__num">10+2</span><span class="ribbon__lbl">Minimum eligibility</span></li>
-      </ul>
     </div>
   </section>
+
+  <!-- ============================ RIBBON ============================ -->
+  <div class="shell">
+    <ul class="ribbon reveal" aria-label="Institute at a glance">
+      <li><span class="ribbon__num">2025</span><span class="ribbon__lbl">Year established</span></li>
+      <li><span class="ribbon__num">3</span><span class="ribbon__lbl">Courses offered</span></li>
+      <li><span class="ribbon__num">60</span><span class="ribbon__lbl">Seats per course</span></li>
+      <li><span class="ribbon__num">10+2</span><span class="ribbon__lbl">Minimum eligibility</span></li>
+    </ul>
+  </div>
 
   <!-- ============================ COURSES ============================ -->
   <section class="section" id="courses" aria-labelledby="courses-title">

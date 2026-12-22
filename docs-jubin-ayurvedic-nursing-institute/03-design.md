@@ -24,13 +24,14 @@ Franklin** for body text.
 
 ## Images (`website-.../img/`)
 
-All converted to WebP, about 15–140 KB each. Originals of client files are in `source/assets/`.
+All converted to WebP, about 15–250 KB each. Hero slides are kept at their native 1672 px width: ask the client for 2500 px+ originals. Originals of client files are in `source/assets/`.
 
 | File | Source | Notes |
 |---|---|---|
 | `logo.png` | Client (`source/assets/logo-original.webp`) | Only 65×65 px — **ask for a larger one** |
 | `apple-touch-icon.png` | Logo upscaled to 180 px | Replace when a large logo arrives |
-| `hero-campus.webp`, `og-image.jpg` | Client building image | Sign reads "Institute of Ayurvedic Nursing" |
+| `hero-1-front.webp` (1672×941), `hero-1-front-m.webp` (820×941 phone crop), `og-image.jpg` | Client building image, front view (`source/assets/campus-building-original.png`) | Hero slide 1. Sign reads "Institute of Ayurvedic Nursing" |
+| `hero-2-students.webp`, `hero-2-students-m.webp` | Campus image with students (`source/assets/campus-students-original.png`, was `academy-reference/img/JUBIN Ayurvedic Nursing Campus.png`) | Hero slide 2. Looks AI-generated, so the hero shows an "Artistic impression" tag. **Confirm with client** |
 | `about-student.webp` | Unsplash — Fotos, photo-1659353888906 | Indian woman in white coat |
 | `gallery-nurse.webp` | Unsplash — EqualStock, photo-1741707039536 | Indian nurse in blue scrubs |
 | `gallery-shirodhara.webp` | Unsplash — Charanjeet Dhiman, photo-1775133263714 | Shirodhara therapy |

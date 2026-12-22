@@ -5,7 +5,7 @@ One page, `index.html`. Sections in order, with their anchor ids.
 | # | Section | id | Content |
 |---|---|---|---|
 | — | Header | `top` | Logo + "JUBIN / Institute of Ayurved Nursing", menu, call link, **Apply now** |
-| — | Hero | — | "Admissions open · Session 2026–27", headline, affiliation line, building photo, Est. 2025 badge |
+| — | Hero | — | Full-screen campus slider (2 images, cross-fade every 6 s, slow zoom, dots, "Artistic impression" tag) with a key-facts card on the left: admissions pill, H1 institute name, place + Est. 2025, affiliation, courses / seats / eligibility, 2 chips, "Fees from ₹35,000/year", Apply now + WhatsApp. On phones (≤860 px) the images sit on top and the card below. Previous split layout: git tag `hero-v1-split` |
 | — | Ribbon | — | 2025 established · 3 courses · 60 seats per course · 10+2 eligibility |
 | 01 | Courses | `courses` | 3 cards: duration, eligibility, admission, fee, seats, per-course Apply button |
 | 02 | About | `about` | What the institute runs + 4 checklist facts (affiliation, council, admission, eligibility) |

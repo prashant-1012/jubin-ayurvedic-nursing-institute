@@ -391,6 +391,52 @@
     }, true);
   }
 
+  /* ---------- hero slider ----------
+     Cross-fades .hero-slide elements on a loop. The outgoing slide keeps class
+     is-leaving until the fade ends, so it stays visible underneath (no dark dip) and
+     its zoom animation does not jump. Pauses while the tab is hidden; with reduced
+     motion there is no autoplay, only the dots. */
+  function initHeroSlider() {
+    var root = document.querySelector("[data-hero-slider]");
+    if (!root) return;
+    var slides = root.querySelectorAll(".hero-slide");
+    var dots = root.querySelectorAll(".hero-dot");
+    if (slides.length < 2) return;
+
+    var INTERVAL = 6000, FADE = 1200;
+    var current = 0, timer = null, leaveTimer = null;
+
+    function show(next) {
+      if (next === current) return;
+      var prev = slides[current];
+      window.clearTimeout(leaveTimer);
+      slides.forEach(function (s) { s.classList.remove("is-leaving"); });
+      prev.classList.remove("is-active");
+      prev.classList.add("is-leaving");
+      slides[next].classList.add("is-active");
+      leaveTimer = window.setTimeout(function () { prev.classList.remove("is-leaving"); }, FADE);
+      dots.forEach(function (d, i) {
+        if (i === next) d.setAttribute("aria-current", "true");
+        else d.removeAttribute("aria-current");
+      });
+      current = next;
+    }
+
+    function stop() { window.clearInterval(timer); timer = null; }
+    function start() {
+      if (reduceMotion || timer) return;
+      timer = window.setInterval(function () { show((current + 1) % slides.length); }, INTERVAL);
+    }
+
+    dots.forEach(function (dot, i) {
+      dot.addEventListener("click", function () { stop(); show(i); start(); });
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop(); else start();
+    });
+    start();
+  }
+
   /* ---------- footer year ---------- */
   function initYear() {
     var el = document.querySelector("[data-year]");
@@ -401,6 +447,7 @@
   function init() {
     initMobileNav();
     initHeaderScroll();
+    initHeroSlider();
     initSmoothScroll();
     initReveal();
     initCountUp();

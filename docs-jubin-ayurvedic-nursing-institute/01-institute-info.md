@@ -56,7 +56,7 @@ the "From the PDF" section is used on the site. Nothing else is.
 
 - [ ] High-resolution logo (the one we have is 65×65 px) — SVG or PNG ≥ 512 px
 - [ ] Real photos: campus, classrooms, labs, students, events
-- [ ] Is the building image real/approved? (It looks like a render.)
+- [ ] Are the two campus images (front view, and the one with students) real/approved? Both look like renders; the hero labels them "Artistic impression". Originals at 2500 px+?
 - [ ] Director photo and a short message, if they want one
 - [ ] BNYS fee: per year or total? Admission route for BNYS?
 - [ ] Which email should receive website leads?
