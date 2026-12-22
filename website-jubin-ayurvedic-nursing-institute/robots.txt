@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://growthentic.in/jubin-ayurvedic-nursing-institute/sitemap.xml

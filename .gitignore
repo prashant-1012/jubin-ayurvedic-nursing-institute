@@ -1,0 +1,12 @@
+# Old template — to be deleted once the new site is approved
+academy-reference/
+
+# Client's raw document — kept locally, not in the public repo
+docs-jubin-ayurvedic-nursing-institute/source/*.pdf
+
+# OS / editor / tooling
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/
+.vercel
