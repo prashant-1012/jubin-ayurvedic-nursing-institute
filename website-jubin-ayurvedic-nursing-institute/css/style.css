@@ -304,14 +304,19 @@ svg.i{
   display:flex; align-items:center; justify-content:center;
   outline:1px dashed rgba(224,185,92,.6); outline-offset:-4px;
 }
-.hero-card__fee{ text-align:center; margin:0 0 .85rem; line-height:1.2; }
-.hero-card__fee-lbl{ display:block; font-size:.78rem; color:var(--muted); }
-.hero-card__fee strong{
-  display:block; font-family:var(--ff-display); font-weight:600; color:var(--red);
-  font-size:1.8rem; line-height:1.12; letter-spacing:-.01em;
+.hero-card__lead{
+  display:flex; align-items:center; gap:.8rem;
+  margin:0 0 .9rem; padding:.8rem 0 0; border-top:1px solid var(--line-soft);
 }
-.hero-card__fee strong span{ font:500 .9rem var(--ff-body); color:var(--muted); margin-left:.15rem; }
-.hero-card__fee-note{ display:block; font-size:.74rem; color:var(--muted); }
+.hero-card__lead p{ margin:0; line-height:1.25; }
+.hero-card__lead-role{
+  display:block; color:var(--gold-ink); font-weight:700; font-size:.66rem;
+  letter-spacing:.12em; text-transform:uppercase; margin-bottom:.15rem;
+}
+.hero-card__lead strong{ display:block; font-family:var(--ff-display); font-weight:600; font-size:1.12rem; color:var(--forest); }
+.hero-card__lead-qual{ display:block; font-size:.8rem; font-weight:600; color:var(--red); }
+.hero-card .monogram--sm{ width:48px; height:48px; font-size:1.05rem; }
+.hero-card .monogram--sm::after{ inset:3px; }
 .hero-card__cta{ display:grid; grid-template-columns:1fr auto; gap:.6rem; }
 
 @media(max-width:860px){
