@@ -5,7 +5,7 @@ One page, `index.html`. Sections in order, with their anchor ids.
 | # | Section | id | Content |
 |---|---|---|---|
 | — | Header | `top` | Logo + "JUBIN / Institute of Ayurved Nursing", menu, call link, **Apply now** |
-| — | Hero | — | Full-screen campus slider (2 images, cross-fade every 6 s, slow zoom, dots, "Artistic impression" tag) with a key-facts card on the left: admissions pill, H1 institute name, place + Est. 2025, affiliation, courses / seats / eligibility, 2 chips, Director row (DA monogram, Dr. Darshan Ahuja, M.D. (Paediatrics)), Apply now + WhatsApp. Fees were left out of the card on purpose (too salesy); they stay in the course cards. On phones (≤860 px) the images sit on top and the card below. Previous split layout: git tag `hero-v1-split` |
+| — | Hero | — | Full-screen campus slider (2 images, cross-fade every 6 s, slow zoom, dots, "Artistic impression" tag) with a key-facts card on the left: admissions pill, H1 institute name, place + Est. 2025, affiliation, courses / seats / eligibility, 2 chips, tagline "Train in the art of care, rooted in Ayurveda.", Apply now + WhatsApp. Fees and a Director row were tried and dropped (too salesy / the monogram looked odd); fees stay in the course cards, the Director in Leadership. On phones (≤860 px) the images sit on top and the card below. Previous split layout: git tag `hero-v1-split` |
 | — | Ribbon | — | 2025 established · 3 courses · 60 seats per course · 10+2 eligibility |
 | 01 | Courses | `courses` | 3 cards: duration, eligibility, admission, fee, seats, per-course Apply button |
 | 02 | About | `about` | What the institute runs + 4 checklist facts (affiliation, council, admission, eligibility) |
