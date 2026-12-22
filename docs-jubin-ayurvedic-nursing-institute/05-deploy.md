@@ -1,6 +1,6 @@
 # 05 — Deploy
 
-Target URL: **`https://growthentic.in/jubin-ayurvedic-nursing-institute/`**
+Public URL: **`https://growthentic.in/jubin-ayurvedic-nursing-institute`** (no trailing slash, see Step 2)
 
 ## Current setup (2026-12-22)
 
@@ -28,7 +28,8 @@ a `<base href>` to the current folder, so the page works at:
 
 There is no redirect, so it can't loop with hosts that strip trailing slashes. With the
 no-slash URL, Chrome's preload scanner makes a few harmless early requests to `/css/…`
-before the base tag applies. Use the trailing-slash URL in links and ads to avoid them.
+before the base tag applies. On growthentic.in these get a 404 and are ignored. The page
+itself loads correctly (checked in headless Chrome).
 
 ## Step 1 — Deploy the site as its own Vercel project
 
@@ -43,32 +44,37 @@ link to share with the client for a quick preview.
 
 ## Step 2 — Serve it under growthentic.in
 
-Depends on how growthentic.in is hosted.
+**How growthentic.in is hosted (checked 2026-12-22):** it's a **Next.js 16 app on Vercel**
+(repo `prashant-1012/growthentic`, local `d:/My Projects/growthentic`). **Hostinger only
+holds the domain and DNS** (nameservers `*.dns-parking.com`, A record → Vercel
+`216.198.79.1`). So nothing gets uploaded to Hostinger: no `public_html` folder, no FTP.
 
-### A. growthentic.in is on Vercel (recommended): rewrite to the project
+growthentic's `next.config.ts` proxies the path to this project with external rewrites:
 
-In the **growthentic.in** project's `vercel.json`:
-
-```json
-{
-  "rewrites": [
-    { "source": "/jubin-ayurvedic-nursing-institute", "destination": "https://jubin-ayurvedic-nursing-institute.vercel.app/" },
-    { "source": "/jubin-ayurvedic-nursing-institute/:path*", "destination": "https://jubin-ayurvedic-nursing-institute.vercel.app/:path*" }
-  ]
-}
+```ts
+const clientSites = [
+  { slug: "jubin-ayurvedic-nursing-institute",
+    origin: "https://jubin-ayurvedic-nursing-institute.vercel.app" },
+];
+// inside nextConfig:
+async rewrites() {
+  return clientSites.flatMap(({ slug, origin }) => [
+    { source: `/${slug}`, destination: `${origin}/` },
+    { source: `/${slug}/:path*`, destination: `${origin}/:path*` },
+  ]);
+},
 ```
 
-If growthentic.in is a **Next.js** app, put the same rules in `next.config.js` under
-`async rewrites()`. Redeploy growthentic.in, then open the URL.
+To add another client demo later, add one entry to `clientSites`.
 
-### B. Copy the files into the growthentic.in site
-
-Copy the folder contents to `public/jubin-ayurvedic-nursing-institute/` (Next.js / Vite) or
-to the same folder on the web root (Hostinger `public_html/`).
-- Hostinger / Apache: `…/jubin-ayurvedic-nursing-institute/` serves `index.html` automatically.
-- Next.js: add a rewrite
-  `{ source: "/jubin-ayurvedic-nursing-institute", destination: "/jubin-ayurvedic-nursing-institute/index.html" }`
-  plus the same for the trailing-slash path, because `public/` folders don't serve `index.html` by themselves.
+What this means:
+- **One deploy updates both URLs.** A push to this repo's `main` redeploys the Vercel
+  project, and growthentic.in shows the new version straight away. growthentic only needs
+  a redeploy when the rewrite itself changes.
+- **No trailing slash.** Next.js 308-redirects `/jubin-ayurvedic-nursing-institute/` to
+  `/jubin-ayurvedic-nursing-institute`. The `<base>` script makes relative paths work there.
+  The canonical, `og:url`, JSON-LD `url` and `sitemap.xml` all use the no-slash URL. Use the
+  no-slash URL in links and ads too.
 
 ## Step 3 — After it's live
 

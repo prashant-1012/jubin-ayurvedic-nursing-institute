@@ -4,7 +4,8 @@ Website for **Jubin Institute of Ayurved Nursing**, Sri Ganganagar (Rajasthan).
 Built by Growthentic as a **pitch demo** to win the client; lead capture, email and the
 final domain are set up later.
 
-- Live URL (planned): `https://growthentic.in/jubin-ayurvedic-nursing-institute/`
+- Public URL: `https://growthentic.in/jubin-ayurvedic-nursing-institute` (growthentic.in proxies
+  it from `https://jubin-ayurvedic-nursing-institute.vercel.app`; see [05-deploy.md](05-deploy.md))
 - Site code: [`../website-jubin-ayurvedic-nursing-institute/`](../website-jubin-ayurvedic-nursing-institute/)
 - Status (2026-12-22): demo built, enquiry form in **demo mode** (nothing is sent yet).
 
