@@ -71,6 +71,13 @@ What this means:
 - **One deploy updates both URLs.** A push to this repo's `main` redeploys the Vercel
   project, and growthentic.in shows the new version straight away. growthentic only needs
   a redeploy when the rewrite itself changes.
+- **Caching: growthentic.in's edge caches the proxied files for as long as this site's
+  `Cache-Control` allows.** On 2026-12-22, css/js were set to 30 days, so after the hero
+  release growthentic.in served the new page with the old CSS/JS (vercel.app was fine).
+  Fixed in `vercel.json`: css/js `max-age=0, must-revalidate`, images `max-age=86400` (1 day).
+  `index.html` also loads `css/style.css?v=3` and `js/main.js?v=3`. If growthentic.in ever
+  shows stale files, bump `?v=`. A swapped photo with the same file name can be up to a
+  day stale on growthentic.in, so use a new file name for urgent swaps.
 - **No trailing slash.** Next.js 308-redirects `/jubin-ayurvedic-nursing-institute/` to
   `/jubin-ayurvedic-nursing-institute`. The `<base>` script makes relative paths work there.
   The canonical, `og:url`, JSON-LD `url` and `sitemap.xml` all use the no-slash URL. Use the
