@@ -2,6 +2,18 @@
 
 Target URL: **`https://growthentic.in/jubin-ayurvedic-nursing-institute/`**
 
+## Current setup (2026-12-22)
+
+- **Live:** https://jubin-ayurvedic-nursing-institute.vercel.app
+- Vercel project `jubin-ayurvedic-nursing-institute` (account prashant-1012), connected to
+  GitHub repo `prashant-1012/jubin-ayurvedic-nursing-institute`.
+- **Auto-deploy:** every push to `main` deploys to production. Pushes to other branches
+  get a preview URL.
+- Project settings: Root Directory `website-jubin-ayurvedic-nursing-institute`, Framework
+  "Other", no build command.
+- Manual deploy from this PC: run `npx vercel --prod` from the **repo root**, not the
+  website folder. The local link (`.vercel/`, git-ignored) lives at the root.
+
 The site is plain static files (no build step). Deploy the folder
 `website-jubin-ayurvedic-nursing-institute/`.
 
